@@ -1,5 +1,13 @@
 from typing import Optional
 import datetime
+import os
+import sys
+
+# Fix Windows console encoding for Unicode support
+if sys.platform == "win32":
+    import codecs
+    sys.stdout = codecs.getwriter("utf-8")(sys.stdout.detach())
+    sys.stderr = codecs.getwriter("utf-8")(sys.stderr.detach())
 import typer
 from pathlib import Path
 from functools import wraps
