@@ -77,6 +77,18 @@ MODEL_OPTIONS: ProviderModeOptions = {
             ("Qwen3:latest (8B, local)", "qwen3:latest"),
         ],
     },
+    "zhipu": {
+        "quick": [
+            ("GLM-4.5-Air - Fast, cost-effective", "glm-4.5-air"),
+            ("GLM-4.7 - Strong coding, 200K context", "glm-4.7"),
+            ("GLM-5.1 - Latest flagship, reasoning", "glm-5.1"),
+        ],
+        "deep": [
+            ("GLM-5.1 - Latest flagship, reasoning", "glm-5.1"),
+            ("GLM-4.7 - Strong coding, 200K context", "glm-4.7"),
+            ("GLM-4.5-Air - Fast, cost-effective", "glm-4.5-air"),
+        ],
+    },
 }
 
 
