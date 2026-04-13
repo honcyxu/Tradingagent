@@ -11,8 +11,13 @@ from .config import get_config
 
 logger = logging.getLogger(__name__)
 
+# Apply proxy from environment for yfinance requests
+_yf_proxy = os.environ.get("YF_PROXY")
+if _yf_proxy:
+    yf.set_config(proxy=_yf_proxy)
 
-def yf_retry(func, max_retries=3, base_delay=2.0):
+
+def yf_retry(func, max_retries=5, base_delay=5.0):
     """Execute a yfinance call with exponential backoff on rate limits.
 
     yfinance raises YFRateLimitError on HTTP 429 responses but does not
