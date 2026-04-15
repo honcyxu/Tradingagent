@@ -18,6 +18,7 @@ from tradingagents.agents.utils.news_data_tools import (
     get_insider_transactions,
     get_global_news
 )
+from tradingagents.dataflows.config import get_config
 
 
 def get_language_instruction() -> str:
@@ -36,11 +37,19 @@ def get_language_instruction() -> str:
 
 def build_instrument_context(ticker: str) -> str:
     """Describe the exact instrument so agents preserve exchange-qualified tickers."""
-    return (
+    config = get_config()
+    language = config.get("language", "English")
+    
+    context = (
         f"The instrument to analyze is `{ticker}`. "
         "Use this exact ticker in every tool call, report, and recommendation, "
         "preserving any exchange suffix (e.g. `.TO`, `.L`, `.HK`, `.T`)."
     )
+    
+    # 动态指令注入
+    context += f" Please perform all analysis, reports, and communications in {language}."
+    
+    return context
 
 def create_msg_delete():
     def delete_messages(state):
